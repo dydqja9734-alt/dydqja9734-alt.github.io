@@ -1,6 +1,6 @@
 # 내 프로젝트 포트폴리오
 
-주소: https://ybpark.github.io
+주소: https://dydqja9734-alt.github.io
 
 HTML, CSS, JavaScript만으로 만든 포트폴리오 사이트입니다. 빌드 과정이 없어서 GitHub Pages에 그대로 올리면 바로 동작해요.
 
@@ -28,13 +28,13 @@ HTML, CSS, JavaScript만으로 만든 포트폴리오 사이트입니다. 빌드
 ## 3. GitHub Pages로 무료 배포하기
 
 1. GitHub에서 새 저장소를 만듭니다.
-   - 저장소 이름을 **`ybpark.github.io`**로 하면 주소가 `https://ybpark.github.io`가 됩니다.
-   - 다른 이름(예: `portfolio`)으로 만들면 주소는 `https://ybpark.github.io/portfolio`가 됩니다.
+   - 저장소 이름을 **`dydqja9734-alt.github.io`**로 하면 주소가 `https://dydqja9734-alt.github.io`가 됩니다.
+   - 다른 이름(예: `portfolio`)으로 만들면 주소는 `https://dydqja9734-alt.github.io/portfolio`가 됩니다.
 2. 이 폴더의 파일을 저장소에 올립니다.
    - 웹에서 올리려면 저장소 페이지의 **Add file → Upload files**로 파일을 끌어다 놓고 Commit을 누릅니다.
    - 터미널에서 올리려면 아래처럼 하면 됩니다.
      ```bash
-     git remote add origin https://github.com/ybpark/ybpark.github.io.git
+     git remote add origin https://github.com/dydqja9734-alt/dydqja9734-alt.github.io.git
      git push -u origin main
      ```
 3. 저장소의 **Settings → Pages**에서 Source를 **Deploy from a branch**로 두고, Branch를 `main`과 `/ (root)`로 선택한 뒤 Save를 누릅니다.

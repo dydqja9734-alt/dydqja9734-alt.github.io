@@ -29,7 +29,7 @@ window.PROJECTS = [
     features: ["하루 3개 제한", "완료 기록 달력", "오프라인에서도 동작 (PWA)"],
     links: [
       { label: "데모 보기", url: "https://example.com" },
-      { label: "GitHub", url: "https://github.com/ybpark" }
+      { label: "GitHub", url: "https://github.com/dydqja9734-alt" }
     ]
   },
   {
@@ -44,7 +44,7 @@ window.PROJECTS = [
     features: ["GPS 경로 기록", "사진 위치 표시", "월별 산책 통계"],
     links: [
       { label: "Play 스토어", url: "https://play.google.com/" },
-      { label: "GitHub", url: "https://github.com/ybpark" }
+      { label: "GitHub", url: "https://github.com/dydqja9734-alt" }
     ]
   },
   {
@@ -59,7 +59,7 @@ window.PROJECTS = [
     features: ["CSV 자동 분류", "월별·카테고리별 차트", "예산 초과 알림"],
     links: [
       { label: "데모 보기", url: "https://example.com" },
-      { label: "GitHub", url: "https://github.com/ybpark" }
+      { label: "GitHub", url: "https://github.com/dydqja9734-alt" }
     ]
   },
   {
@@ -74,7 +74,7 @@ window.PROJECTS = [
     features: ["스와이프 조작", "최고 점수 저장", "효과음과 진동"],
     links: [
       { label: "플레이하기", url: "https://example.com" },
-      { label: "GitHub", url: "https://github.com/ybpark" }
+      { label: "GitHub", url: "https://github.com/dydqja9734-alt" }
     ]
   },
   {
@@ -89,7 +89,7 @@ window.PROJECTS = [
     features: ["실시간 함께 타이머", "주간 집중 리포트", "방 초대 링크"],
     links: [
       { label: "데모 보기", url: "https://example.com" },
-      { label: "GitHub", url: "https://github.com/ybpark" }
+      { label: "GitHub", url: "https://github.com/dydqja9734-alt" }
     ]
   },
   {
@@ -103,7 +103,7 @@ window.PROJECTS = [
     color: ["#35b8ff", "#2f5bff"],
     features: ["태그 필터와 검색", "상세 보기 창", "다크 모드 자동 대응"],
     links: [
-      { label: "GitHub", url: "https://github.com/ybpark/ybpark.github.io" }
+      { label: "GitHub", url: "https://github.com/dydqja9734-alt/dydqja9734-alt.github.io" }
     ]
   }
 ];
