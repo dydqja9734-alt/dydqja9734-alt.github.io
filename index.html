@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 프로젝트 포트폴리오</title>
+<meta name="claude:search" content="개발자 포트폴리오 웹사이트 템플릿. 직접 만든 앱과 프로젝트를 카드 목록으로 보여 주고, 태그 필터와 검색, 상세 보기 창에서 데모·GitHub 링크를 연결한다. 흰 바탕에 선명한 파란 포인트, 쌓인 창 모양 일러스트가 있는 GitHub Pages용 정적 사이트.">
+<meta name="description" content="직접 만든 앱과 프로젝트를 모아 둔 포트폴리오입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#top">홍길동<span>.dev</span></a>
+  <nav class="links">
+    <a href="#projects">프로젝트</a>
+    <a href="#about">소개</a>
+    <a href="#contact">연락처</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero band">
+    <div class="hero-text">
+      <p class="hi">안녕하세요, 만드는 걸 좋아하는 개발자입니다</p>
+      <h1>아이디어를 직접 써 볼 수 있는 앱으로 만듭니다</h1>
+      <p class="lead">웹앱, 모바일 앱, 작은 도구까지 그동안 만든 프로젝트를 한곳에 모았습니다. 카드를 누르면 자세한 설명과 데모 링크를 볼 수 있어요.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">프로젝트 보기</a>
+        <a class="btn" href="https://github.com/" rel="noopener">GitHub</a>
+      </div>
+      <ul class="stats" id="stats"></ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 360" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent2)"/>
+          </linearGradient>
+          <filter id="sh" x="-20%" y="-20%" width="140%" height="150%">
+            <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0b1440" flood-opacity=".18"/>
+          </filter>
+          <g id="win">
+            <rect width="230" height="160" rx="16" fill="var(--card)" stroke="var(--line)"/>
+            <rect width="230" height="30" rx="16" fill="var(--soft)"/>
+            <rect y="16" width="230" height="14" fill="var(--soft)"/>
+            <circle cx="20" cy="15" r="5" fill="#ff6b6b"/><circle cx="36" cy="15" r="5" fill="#ffc94d"/><circle cx="52" cy="15" r="5" fill="#3ccf8e"/>
+          </g>
+        </defs>
+        <g class="float f1" filter="url(#sh)">
+          <use href="#win" x="20" y="24"/>
+          <rect x="40" y="72" width="120" height="12" rx="6" fill="var(--line)"/>
+          <rect x="40" y="94" width="170" height="10" rx="5" fill="var(--soft)"/>
+          <rect x="40" y="112" width="140" height="10" rx="5" fill="var(--soft)"/>
+          <rect x="40" y="138" width="70" height="26" rx="13" fill="var(--accent)"/>
+        </g>
+        <g class="float f2" filter="url(#sh)">
+          <use href="#win" x="170" y="120"/>
+          <rect x="190" y="166" width="190" height="96" rx="10" fill="url(#g1)"/>
+          <path d="M200 248 L240 210 L270 232 L310 190 L370 240" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+        </g>
+        <g class="float f3" filter="url(#sh)">
+          <rect x="48" y="214" width="96" height="130" rx="22" fill="var(--ink)"/>
+          <rect x="56" y="226" width="80" height="104" rx="14" fill="var(--accent2)"/>
+          <rect x="66" y="240" width="26" height="26" rx="8" fill="#fff" opacity=".9"/>
+          <rect x="100" y="240" width="26" height="26" rx="8" fill="#fff" opacity=".6"/>
+          <rect x="66" y="274" width="26" height="26" rx="8" fill="#fff" opacity=".6"/>
+          <rect x="100" y="274" width="26" height="26" rx="8" fill="#fff" opacity=".9"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section id="projects" class="band projects">
+    <div class="sec-head">
+      <h2>프로젝트</h2>
+      <label class="search">
+        <span class="sr">프로젝트 검색</span>
+        <input id="q" type="search" placeholder="이름이나 기술로 검색" autocomplete="off">
+      </label>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="분류 필터"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>조건에 맞는 프로젝트가 없어요. 다른 검색어를 입력해 보세요.</p>
+    <p class="note">예시 프로젝트입니다. <code>projects.js</code>를 고치면 내 프로젝트로 바뀝니다.</p>
+  </section>
+
+  <section id="about" class="band about">
+    <div>
+      <h2>소개</h2>
+      <p>사용하는 사람이 바로 이해할 수 있는 단순한 앱을 좋아합니다. 불편한 점을 발견하면 작은 도구로 해결해 보고, 그 과정을 기록합니다.</p>
+    </div>
+    <div>
+      <h3>주로 쓰는 기술</h3>
+      <ul class="chips" id="skills"></ul>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="band foot">
+  <h2>함께 이야기해요</h2>
+  <p>프로젝트에 대한 의견이나 협업 제안은 언제든 환영합니다.</p>
+  <p class="contact">
+    <a href="mailto:hello@example.com">hello@example.com</a>
+    <a href="https://github.com/" rel="noopener">GitHub</a>
+  </p>
+  <small>© <span id="yr"></span> 홍길동. GitHub Pages로 호스팅합니다.</small>
+</footer>
+
+<dialog id="modal" aria-labelledby="m-title">
+  <button class="close" id="close" aria-label="닫기">×</button>
+  <div id="m-body"></div>
+</dialog>
+
+<script src="projects.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

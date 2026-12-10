@@ -1,0 +1,109 @@
+// =====================================================================
+//  내 프로젝트 목록 — 이 파일만 고치면 사이트 내용이 바뀝니다.
+// ---------------------------------------------------------------------
+//  title     : 프로젝트 이름
+//  summary   : 카드에 보이는 한 줄 설명
+//  desc      : 상세 창에 보이는 긴 설명
+//  category  : 분류 (필터 버튼이 자동으로 만들어집니다)
+//  tags      : 사용한 기술
+//  year      : 만든 해
+//  image     : 썸네일 이미지 경로 (예: "assets/todo.png"). 없으면 색상 카드로 표시
+//  color     : 이미지가 없을 때 쓸 두 가지 색
+//  features  : 주요 기능 목록
+//  links     : 버튼 목록 { label: "버튼 이름", url: "주소" }
+// =====================================================================
+window.SITE = {
+  skills: ["HTML/CSS", "JavaScript", "React", "Python", "Flutter", "Firebase", "Figma"]
+};
+
+window.PROJECTS = [
+  {
+    title: "오늘 할 일",
+    summary: "하루 할 일을 3개로 제한하는 미니멀 투두 앱",
+    desc: "할 일이 너무 많으면 오히려 아무것도 못 한다는 생각에서 출발했습니다. 하루 최대 3개만 적을 수 있고, 끝낸 일은 달력에 기록돼 꾸준함을 확인할 수 있어요.",
+    category: "웹앱",
+    tags: ["JavaScript", "LocalStorage", "PWA"],
+    year: 2026,
+    image: "",
+    color: ["#2f5bff", "#35b8ff"],
+    features: ["하루 3개 제한", "완료 기록 달력", "오프라인에서도 동작 (PWA)"],
+    links: [
+      { label: "데모 보기", url: "https://example.com" },
+      { label: "GitHub", url: "https://github.com/" }
+    ]
+  },
+  {
+    title: "산책 기록",
+    summary: "걸은 경로와 사진을 지도에 남기는 모바일 앱",
+    desc: "산책하면서 찍은 사진을 경로와 함께 저장하는 앱입니다. 지난 산책을 지도에서 다시 볼 수 있어요.",
+    category: "모바일",
+    tags: ["Flutter", "Firebase", "Maps API"],
+    year: 2026,
+    image: "",
+    color: ["#11a37f", "#7bd88f"],
+    features: ["GPS 경로 기록", "사진 위치 표시", "월별 산책 통계"],
+    links: [
+      { label: "Play 스토어", url: "https://play.google.com/" },
+      { label: "GitHub", url: "https://github.com/" }
+    ]
+  },
+  {
+    title: "가계부 분석기",
+    summary: "은행 내역 CSV를 올리면 소비 패턴을 차트로 보여 주는 도구",
+    desc: "매달 엑셀로 정리하던 가계부를 자동화했습니다. CSV 파일을 올리면 카테고리별 지출과 달별 변화를 차트로 보여 줍니다. 데이터는 브라우저 밖으로 나가지 않아요.",
+    category: "도구",
+    tags: ["Python", "Pandas", "Streamlit"],
+    year: 2025,
+    image: "",
+    color: ["#ff7a59", "#ffb648"],
+    features: ["CSV 자동 분류", "월별·카테고리별 차트", "예산 초과 알림"],
+    links: [
+      { label: "데모 보기", url: "https://example.com" },
+      { label: "GitHub", url: "https://github.com/" }
+    ]
+  },
+  {
+    title: "블록 퍼즐",
+    summary: "한 손으로 즐기는 캐주얼 퍼즐 게임",
+    desc: "출퇴근길에 한 손으로 할 수 있는 퍼즐 게임을 만들어 보고 싶었습니다. 캔버스 API로 직접 그렸고 효과음도 직접 만들었어요.",
+    category: "게임",
+    tags: ["JavaScript", "Canvas", "Web Audio"],
+    year: 2025,
+    image: "",
+    color: ["#8a5cff", "#ff5ca8"],
+    features: ["스와이프 조작", "최고 점수 저장", "효과음과 진동"],
+    links: [
+      { label: "플레이하기", url: "https://example.com" },
+      { label: "GitHub", url: "https://github.com/" }
+    ]
+  },
+  {
+    title: "스터디 타이머",
+    summary: "친구와 함께 집중 시간을 공유하는 뽀모도로 타이머",
+    desc: "혼자 공부할 때 집중이 잘 안 돼서, 친구들과 같은 방에서 타이머를 함께 돌리는 서비스를 만들었습니다.",
+    category: "웹앱",
+    tags: ["React", "Firebase", "실시간 DB"],
+    year: 2025,
+    image: "",
+    color: ["#0e1222", "#2f5bff"],
+    features: ["실시간 함께 타이머", "주간 집중 리포트", "방 초대 링크"],
+    links: [
+      { label: "데모 보기", url: "https://example.com" },
+      { label: "GitHub", url: "https://github.com/" }
+    ]
+  },
+  {
+    title: "이 포트폴리오",
+    summary: "지금 보고 있는 사이트. 라이브러리 없이 직접 만들었어요",
+    desc: "HTML, CSS, JavaScript만으로 만든 정적 사이트이고 GitHub Pages로 무료로 호스팅합니다. projects.js 파일 하나만 고치면 프로젝트가 추가됩니다.",
+    category: "웹앱",
+    tags: ["HTML/CSS", "JavaScript", "GitHub Pages"],
+    year: 2026,
+    image: "",
+    color: ["#35b8ff", "#2f5bff"],
+    features: ["태그 필터와 검색", "상세 보기 창", "다크 모드 자동 대응"],
+    links: [
+      { label: "GitHub", url: "https://github.com/" }
+    ]
+  }
+];
