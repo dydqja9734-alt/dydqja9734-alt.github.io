@@ -14,7 +14,7 @@ HTML, CSS, JavaScript만으로 만든 포트폴리오 사이트입니다. 빌드
 
 ## 1. 내 정보로 바꾸기
 
-1. `index.html`에서 `종례7등`, `hello@example.com`, GitHub 링크, 소개 문구를 내 것으로 바꿉니다.
+1. `index.html`에서 이름(`종례7등`), `hello@example.com`, GitHub 링크, 소개 문구를 내 것으로 바꿉니다.
 2. `projects.js`에서 예시 프로젝트를 지우고 내 프로젝트를 넣습니다.
    - 스크린샷은 `assets/` 폴더에 넣고 `image: "assets/파일이름.png"`처럼 적으면 됩니다(16:9 비율 권장).
 3. 색을 바꾸고 싶으면 `style.css` 맨 위 `:root`에 있는 `--accent`(주 색)와 `--accent2`(보조 색)만 고쳐도 사이트 전체 분위기가 바뀝니다.
