@@ -250,7 +250,7 @@
         <li><b>직접 입력</b>: 왼쪽에 학생 정보와 결석 내용을 입력하고 <b>한글 파일(.hwp) 만들기</b>를 누릅니다.</li>
         <li><b>엑셀 불러오기</b>: 나이스 월별 출결현황 엑셀을 올리면 신고서가 필요한 학생이 목록으로 나옵니다. <b>만들기</b>로 한 명씩, 또는 <b>한꺼번에 만들기</b>로 여러 명을 압축 파일(zip) 하나로 받습니다. 고칠 내용이 있으면 <b>수정</b>을 눌러 직접 입력 화면에서 고칩니다.</li>
         <li>한글에서 열어 인쇄하면 1쪽 결석신고서, 2쪽 결석확인서가 나옵니다. 결재 도장만 찍으면 됩니다.</li>
-        <li>선택한 항목(지각·조퇴 구분, 확인서의 결석 종류·확인 방법)에는 <b style="color:#d00">√ 표시와 빨간 굵은 글씨</b>가 들어갑니다. (예: <b style="color:#d00">√조퇴</b>)</li>
+        <li>선택한 항목(지각·조퇴 구분, 확인서의 결석 종류·확인 방법)에는 <b style="color:#d00">∨ 표시와 빨간 굵은 글씨</b>가 들어갑니다. (예: <b style="color:#d00">∨조퇴</b>)</li>
       </ol>
     </div>
     <div class="card">
@@ -314,7 +314,7 @@ const HwpFill = (() => {
     ops = ops.filter(o => !(o.s === o.e && o.t === '')).sort((a, b) => a.s - b.s);
     if (!ops.length) return false;
     const old = paraText(recs, p); let nu = '', cur = 0;
-    const marks = [];   // √ 가 들어간 새 위치 (빨간색으로)
+    const marks = [];   // ∨ 가 들어간 새 위치 (빨간색으로)
     for (const o of ops) { nu += old.slice(cur, o.s); if (o.red) for (let j = 0; j < o.t.length; j++) marks.push(nu.length + j); nu += o.t; cur = o.e; }
     nu += old.slice(cur);
     const map = pos => { let d = 0; for (const o of ops) { if (pos < o.s || (pos === o.s)) break; if (pos < o.e) return o.s + d; d += o.t.length - (o.e - o.s); } return pos + d; };
@@ -388,10 +388,10 @@ const HwpFill = (() => {
     let s = idx; while (s > from && text[s - 1] === ' ') s--;
     return [{ s, e: idx + 2, t: fit(v, idx + 2 - s) }];
   }
-  // 단어 앞에 √ 표시
+  // 단어 앞에 ∨ 표시
   function mark(text, word, from = 0) {
     const idx = text.indexOf(word, from); if (idx < 0) throw new Error('양식 단어를 찾을 수 없음: ' + word);
-    const after = idx + word.length, t = '√' + word;
+    const after = idx + word.length, t = '∨' + word;
     if (text[idx - 1] === ' ' && text[idx - 2] === ' ') return [{ s: idx - 1, e: after, t, red: true }];
     if (text[after] === ' ' && text[after + 1] === ' ') return [{ s: idx, e: after + 1, t, red: true }];
     return [{ s: idx, e: after, t, red: true }];
@@ -417,7 +417,7 @@ const HwpFill = (() => {
   function fill(template, D) {
     const sec = template.find(s => s.path.join('/') === 'BodyText/Section0');
     const recs = parseRecords(b64dec(sec.raw));
-    // 빨간 √ 용 글자 모양: 원래 글자 모양을 복사해 글자색만 빨강으로
+    // 빨간 ∨ 용 글자 모양: 원래 글자 모양을 복사해 글자색만 빨강으로
     const docE = template.find(s => s.path.join('/') === 'DocInfo');
     const drecs = parseRecords(b64dec(docE.raw));
     const csList = []; drecs.forEach((r, i) => { if (r.tag === 21) csList.push(i); });
@@ -498,14 +498,14 @@ const HwpFill = (() => {
       job('cPartType', t => {
         let ops = typeWord2 ? mark(t, typeWord2, typeWord2 === '생리인정' ? 0 : t.indexOf('/' + typeWord2) + 1) : [];
         const lp = t.indexOf('(');
-        for (const k of [...new Set(parts.map(p => p.kind))]) { const i = t.indexOf(k, lp); ops.push({ s: i, e: i + k.length, t: '√' + k, red: true }); }
+        for (const k of [...new Set(parts.map(p => p.kind))]) { const i = t.indexOf(k, lp); ops.push({ s: i, e: i + k.length, t: '∨' + k, red: true }); }
         return ops;
       });
     }
     const M = D.methods || [];
     if (C2 && M.length) job('cMethod', t => {
       const ops = [];
-      for (const m of ['진료확인서', '진단서', '의사소견서', '약봉투', '보호자 연락', '기타']) if (M.includes(m)) { const i = t.indexOf(m === '기타' ? '기타(' : m); ops.push({ s: i, e: i + m.length, t: '√' + m, red: true }); }
+      for (const m of ['진료확인서', '진단서', '의사소견서', '약봉투', '보호자 연락', '기타']) if (M.includes(m)) { const i = t.indexOf(m === '기타' ? '기타(' : m); ops.push({ s: i, e: i + m.length, t: '∨' + m, red: true }); }
       if (M.includes('기타') && etc) ops.push(...slots(t, [{ a: ')으로', v: etc }], t.indexOf('기타(') + 3));
       return ops;
     });
