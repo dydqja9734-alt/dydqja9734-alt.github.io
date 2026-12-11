@@ -3,7 +3,8 @@
   const S = window.SITE || {};
   const $ = (id) => document.getElementById(id);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const safeUrl = (u) => (/^(https?:|mailto:|\.?\/|assets\/|#)/i.test(u || "") ? u : "#");
+  // http(s)·mailto 주소와 사이트 안의 상대 경로(apps/…, assets/…)만 허용
+  const safeUrl = (u) => { u = String(u || ""); return /^(https?:|mailto:)/i.test(u) || !/^[a-z][a-z0-9+.-]*:/i.test(u) ? u : "#"; };
 
   let cat = "전체";
   try { cat = sessionStorage.getItem("cat") || "전체"; } catch (e) {}
