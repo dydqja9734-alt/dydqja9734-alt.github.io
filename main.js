@@ -52,6 +52,15 @@
     $("empty").hidden = list.length > 0;
   };
 
+  // 사이트에 올린 앱(apps/…)은 다운로드 버튼을 자동으로 붙인다
+  const linksOf = (p) => {
+    const ls = [...(p.links || [])];
+    if (p.download === false || ls.some((l) => l.download)) return ls;
+    const app = ls.find((l) => /^apps\/[^?#]+\.html?$/i.test(l.url || ""));
+    if (app) ls.push({ label: "다운로드", url: app.url, download: app.url.split("/").pop() });
+    return ls;
+  };
+
   // 상세 창
   const modal = $("modal");
   const open = (i) => {
@@ -64,8 +73,9 @@
         <p>${esc(p.desc || p.summary)}</p>
         ${(p.features || []).length ? `<h3>주요 기능</h3><ul class="feat">${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
         <ul class="tags">${(p.tags || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-        <div class="cta" style="margin-top:24px">${(p.links || []).map((l, k) =>
-          `<a class="btn${k === 0 ? " primary" : ""}" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
+        <div class="cta" style="margin-top:24px">${linksOf(p).map((l, k) => l.download
+          ? `<a class="btn" href="${esc(safeUrl(l.url))}" download="${esc(l.download)}">⬇ ${esc(l.label)}</a>`
+          : `<a class="btn${k === 0 ? " primary" : ""}" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
       </div>`;
     if (modal.showModal) modal.showModal(); else modal.setAttribute("open", "");
   };
