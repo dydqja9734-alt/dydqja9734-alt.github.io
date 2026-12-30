@@ -56,8 +56,8 @@
   const linksOf = (p) => {
     const ls = [...(p.links || [])];
     if (p.download === false || ls.some((l) => l.download)) return ls;
-    const app = ls.find((l) => /^apps\/[^?#]+\.html?$/i.test(l.url || ""));
-    if (app) ls.push({ label: "다운로드", url: app.url, download: app.url.split("/").pop() });
+    const apps = ls.filter((l) => /^apps\/[^?#]+\.html?$/i.test(l.url || ""));
+    for (const a of apps) ls.push({ label: apps.length > 1 ? `${a.label} 다운로드` : "다운로드", url: a.url, download: a.url.split("/").pop() });
     return ls;
   };
 
